@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>魔法變聲學舌公仔 — 食物專場</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+<style>
+  :root {
+    --bg-cream: #FFF8EE;
+    --bg-card: #FFFFFF;
+    --ink: #5C3A21;
+    --ink-soft: #8A654A;
+    --border-warm: #EAD6BE;
+    --coral: #FF8552;
+    --coral-dark: #D9602E;
+    --red: #EF5350;
+    --red-dark: #C62828;
+    --lavender: #9B7EDE;
+    --lavender-dark: #7556BC;
+    --mint: #59B983;
+    --mint-dark: #3B9362;
+    --gold: #FFC83D;
+    --gold-dark: #D99B16;
+    --sky: #5AA9E6;
+    --sky-dark: #357FB8;
+    --shadow-soft: 0 6px 18px rgba(92, 58, 33, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg-cream);
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(255, 214, 153, 0.35) 0%, transparent 32%),
+      radial-gradient(circle at 88% 18%, rgba(196, 176, 245, 0.25) 0%, transparent 34%),
+      radial-gradient(circle at 50% 95%, rgba(255, 198, 165, 0.28) 0%, transparent 40%);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Rounded Mplus 1c", sans-serif;
+    overflow-x: hidden;
+  }
+
+  .app {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 12px 14px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Top Bar: Title + 5 Tummy Stars */
+  .top-bar {
+    background: var(--bg-card);
+    border: 3px solid var(--border-warm);
+    border-radius: 22px;
+    padding: 10px 14px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .title-badge {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .app-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: 0.3px;
+  }
+
+  .stars-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFF6E5;
+    border: 2px solid #F2DFB8;
+    border-radius: 999px;
+    padding: 5px 12px;
+  }
+
+  .stars-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-right: 2px;
+  }
+
+  .star-slot {
+    font-size: 24px;
+    line-height: 1;
+    display: inline-block;
+    filter: grayscale(1) opacity(0.3);
+    transform: scale(0.92);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+  }
+
+  .star-slot.lit {
+    filter: none;
+    transform: scale(1.12);
+    animation: starPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes starPop {
+    0% { transform: scale(0.5) rotate(-20deg); }
+    60% { transform: scale(1.38) rotate(12deg); }
+    100% { transform: scale(1.12) rotate(0deg); }
+  }
+
+  /* Companion Switcher */
+  .char-switcher {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .char-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 18px;
+    border: 3px solid var(--border-warm);
+    background: var(--bg-card);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--border-warm);
+    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .char-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--border-warm);
+  }
+
+  .char-btn .char-tag {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #F6ECE0;
+    color: var(--ink-soft);
+  }
+
+  .char-btn.active-cat {
+    background: #FFF0E0;
+    border-color: var(--coral);
+    box-shadow: 0 4px 0 var(--coral-dark);
+  }
+
+  .char-btn.active-cat .char-tag {
+    background: var(--coral);
+    color: #fff;
+  }
+
+  .char-btn.active-monster {
+    background: #F3EEFF;
+    border-color: var(--lavender);
+    box-shadow: 0 4px 0 var(--lavender-dark);
+  }
+
+  .char-btn.active-monster .char-tag {
+    background: var(--lavender);
+    color: #fff;
+  }
+
+  /* Main Stage */
+  .stage-card {
+    position: relative;
+    background: var(--bg-card);
+    border: 3px solid var(--border-warm);
+    border-radius: 28px;
+    padding: 14px 16px 16px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    overflow: hidden;
+  }
+
+  .stage-hint {
+    min-height: 28px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: #FFF6E8;
+    border: 2px solid #F2DEC0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: center;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .stage-hint.listening {
+    background: #FFECEB;
+    border-color: #FFAAA5;
+    color: #B71C1C;
+  }
+
+  .stage-hint.happy {
+    background: #EAF9EE;
+    border-color: #A5DFB4;
+    color: #256D42;
+  }
+
+  .stage-visual {
+    position: relative;
+    width: 100%;
+    min-height: 205px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .character-wrap {
+    position: relative;
+    width: 196px;
+    height: 196px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .character-img {
+    width: 196px;
+    height: 196px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 10px rgba(92, 58, 33, 0.14));
+    transform-origin: center bottom;
+    animation: idleFloat 2.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .character-img.is-listening {
+    animation: listenPulse 0.9s ease-in-out infinite;
+  }
+
+  .character-img.is-talking {
+    animation: talkDance 0.28s ease-in-out infinite;
+  }
+
+  .character-img.is-happy {
+    animation: happyBounce 0.55s ease-in-out 3;
+  }
+
+  @keyframes idleFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-4px) scale(1.015); }
+  }
+
+  @keyframes listenPulse {
+    0%, 100% { transform: scale(1) rotate(-1.5deg); }
+    50% { transform: scale(1.05) rotate(1.5deg); }
+  }
+
+  @keyframes talkDance {
+    0%, 100% { transform: translateY(0) rotate(-4deg) scale(1.03); }
+    50% { transform: translateY(-8px) rotate(4deg) scale(1.06); }
+  }
+
+  @keyframes happyBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    40% { transform: translateY(-12px) scale(1.07); }
+    70% { transform: translateY(0) scale(0.96); }
+  }
+
+  /* Selected Food Badge on Stage */
+  .selected-food-pill {
+    position: absolute;
+    right: 8px;
+    bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFBF4;
+    border: 2.5px solid var(--border-warm);
+    border-radius: 18px;
+    padding: 6px 10px;
+    box-shadow: 0 3px 10px rgba(92, 58, 33, 0.08);
+    cursor: pointer;
+  }
+
+  .selected-food-pill img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+  }
+
+  .selected-food-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .selected-food-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+
+  .selected-food-word {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  /* Flying Food Overlay */
+  .flying-food {
+    position: absolute;
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 20;
+    opacity: 0;
+    right: 26px;
+    bottom: 18px;
+  }
+
+  .flying-food.fly {
+    animation: flyToMouth 0.72s cubic-bezier(0.22, 0.88, 0.36, 1) forwards;
+  }
+
+  @keyframes flyToMouth {
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    55% {
+      opacity: 1;
+      transform: translate(-110px, -95px) scale(1.22) rotate(-18deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-195px, -62px) scale(0.28) rotate(22deg);
+    }
+  }
+
+  /* Volume Visualizer Bars */
+  .meter-wrap {
+    height: 32px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    opacity: 0.25;
+    transition: opacity 0.2s ease;
+  }
+
+  .meter-wrap.active {
+    opacity: 1;
+  }
+
+  .meter-bar {
+    width: 10px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--coral);
+    transition: height 0.06s linear;
+  }
+
+  .meter-bar:nth-child(2n) { background: var(--gold); }
+  .meter-bar:nth-child(3n) { background: var(--mint); }
+  .meter-bar:nth-child(4n) { background: var(--lavender); }
+
+  /* Giant Record Button */
+  .mic-btn {
+    width: 100%;
+    max-width: 420px;
+    min-height: 66px;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 24px;
+    font-size: 21px;
+    font-weight: 900;
+    color: #fff;
+    background: linear-gradient(180deg, #FF9966 0%, #FF7745 100%);
+    box-shadow: 0 6px 0 var(--coral-dark), 0 10px 20px rgba(255, 119, 69, 0.28);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+  }
+
+  .mic-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--coral-dark);
+  }
+
+  .mic-btn.recording {
+    background: linear-gradient(180deg, #FF6B6B 0%, #E53935 100%);
+    box-shadow: 0 6px 0 var(--red-dark), 0 0 0 8px rgba(239, 83, 80, 0.18);
+    animation: recGlow 1.1s ease-in-out infinite;
+  }
+
+  .mic-btn.recording:active {
+    box-shadow: 0 2px 0 var(--red-dark);
+  }
+
+  .mic-btn:disabled {
+    opacity: 0.65;
+    cursor: default;
+  }
+
+  @keyframes recGlow {
+    0%, 100% { box-shadow: 0 6px 0 var(--red-dark), 0 0 0 4px rgba(239, 83, 80, 0.22); }
+    50% { box-shadow: 0 6px 0 var(--red-dark), 0 0 0 12px rgba(239, 83, 80, 0.08); }
+  }
+
+  /* 3 Big Round Replay Buttons */
+  .replay-row {
+    width: 100%;
+    display: none;
+    justify-content: center;
+    gap: 12px;
+    padding-top: 4px;
+  }
+
+  .replay-row.visible {
+    display: flex;
+  }
+
+  .replay-btn {
+    flex: 1;
+    max-width: 145px;
+    min-height: 62px;
+    border-radius: 22px;
+    border: 3px solid transparent;
+    padding: 8px 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-weight: 800;
+    color: var(--ink);
+    transition: transform 0.12s ease;
+  }
+
+  .replay-btn:active {
+    transform: translateY(3px) scale(0.97);
+  }
+
+  .replay-btn .r-icon {
+    font-size: 24px;
+    line-height: 1.1;
+  }
+
+  .replay-btn .r-label {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  .replay-chipmunk {
+    background: #FFF1E2;
+    border-color: #FFB685;
+    box-shadow: 0 4px 0 #E08F5A;
+  }
+
+  .replay-monster {
+    background: #F1EAFF;
+    border-color: #C0A8F5;
+    box-shadow: 0 4px 0 #8E70D4;
+  }
+
+  .replay-original {
+    background: #E8F6FF;
+    border-color: #8FC9F2;
+    box-shadow: 0 4px 0 #559AD0;
+  }
+
+  /* Food Prompt Section */
+  .food-section {
+    background: var(--bg-card);
+    border: 3px solid var(--border-warm);
+    border-radius: 26px;
+    padding: 12px 14px 16px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .mode-tab {
+    padding: 10px 12px;
+    border-radius: 16px;
+    border: 2.5px solid var(--border-warm);
+    background: #FFF9F0;
+    color: var(--ink-soft);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .mode-tab.active {
+    background: var(--gold);
+    border-color: var(--gold-dark);
+    color: var(--ink);
+    box-shadow: 0 3px 0 var(--gold-dark);
+  }
+
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .food-grid.sentence-mode {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .food-card {
+    background: #FFFDF9;
+    border: 2.5px solid var(--border-warm);
+    border-radius: 20px;
+    padding: 10px 6px 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #E9D5BC;
+    transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .food-card:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #E9D5BC;
+  }
+
+  .food-card.selected {
+    background: #FFF3DE;
+    border-color: var(--coral);
+    box-shadow: 0 4px 0 var(--coral-dark);
+  }
+
+  .food-card img {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .food-card .food-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .food-grid.sentence-mode .food-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 12px 14px;
+    gap: 12px;
+  }
+
+  .food-grid.sentence-mode .food-card img {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+  }
+
+  .food-grid.sentence-mode .food-name {
+    font-size: 17px;
+    text-align: left;
+  }
+
+  /* Celebration Overlay */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(58, 36, 20, 0.56);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 400px;
+    background: #FFFDF9;
+    border: 4px solid var(--gold);
+    border-radius: 28px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 16px 36px rgba(58, 36, 20, 0.25);
+    animation: modalPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes modalPop {
+    0% { transform: scale(0.82); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-card h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    color: var(--ink);
+  }
+
+  .modal-card p {
+    margin: 0 0 16px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  .modal-img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    animation: happyBounce 0.6s ease-in-out infinite;
+  }
+
+  .modal-btn {
+    width: 100%;
+    min-height: 56px;
+    border: none;
+    border-radius: 999px;
+    font-size: 19px;
+    font-weight: 900;
+    color: #fff;
+    background: linear-gradient(180deg, #68C890 0%, #48A870 100%);
+    box-shadow: 0 5px 0 var(--mint-dark);
+    cursor: pointer;
+  }
+
+  .modal-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 var(--mint-dark);
+  }
+
+  /* IG / Safari Guard Card */
+  .guard-card {
+    border-color: var(--coral);
+  }
+
+  .guard-icon {
+    font-size: 46px;
+    margin-bottom: 8px;
+  }
+
+  .guard-steps {
+    text-align: left;
+    background: #FFF6EB;
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  /* Fireworks Canvas */
+  #fxCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 95;
+  }
+
+  /* Public Site Return Link (hidden by default) */
+  .public-return {
+    text-align: center;
+    padding: 12px 0 6px;
+  }
+
+  .return-link {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: #FFF;
+    border: 2px solid var(--border-warm);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 3px 0 var(--border-warm);
+  }
+
+  /* Mobile Portrait Tweaks */
+  @media (max-width: 520px) {
+    .app { padding: 10px 10px 24px; gap: 10px; }
+    .app-title { font-size: 16px; }
+    .star-slot { font-size: 21px; }
+    .char-btn { flex-direction: column; gap: 4px; padding: 9px 8px; font-size: 15px; white-space: nowrap; }
+    .char-btn .char-tag { white-space: nowrap; }
+    .stage-visual { flex-direction: column; gap: 8px; min-height: auto; }
+    .character-wrap, .character-img { width: 164px; height: 164px; }
+    .selected-food-pill { position: static; padding: 5px 12px; }
+    .selected-food-pill img { width: 34px; height: 34px; }
+    .food-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .food-card img { width: 58px; height: 58px; }
+    .food-card .food-name { font-size: 14px; }
+    .mic-btn { font-size: 19px; min-height: 60px; }
+    .food-grid.sentence-mode { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fxCanvas"></canvas>
+
+<div class="app">
+  <!-- Top Progress Bar (5 Tummy Stars, Zero Score) -->
+  <header class="top-bar">
+    <div class="title-wrap">
+      <span class="title-badge">🍽️</span>
+      <h1 class="app-title">魔法變聲學舌公仔</h1>
+    </div>
+    <div class="stars-wrap" aria-label="肚仔星星進度">
+      <span class="stars-label">肚仔星星</span>
+      <span class="star-slot" data-star="1">⭐</span>
+      <span class="star-slot" data-star="2">⭐</span>
+      <span class="star-slot" data-star="3">⭐</span>
+      <span class="star-slot" data-star="4">⭐</span>
+      <span class="star-slot" data-star="5">⭐</span>
+    </div>
+  </header>
+
+  <!-- 2 Companions Switcher -->
+  <section class="char-switcher" aria-label="選擇變聲玩伴">
+    <button type="button" class="char-btn active-cat" id="btnCat" onclick="selectCharacter('cat')">
+      <span>🐱 可愛小貓</span>
+      <span class="char-tag">花栗鼠高音</span>
+    </button>
+    <button type="button" class="char-btn" id="btnMonster" onclick="selectCharacter('monster')">
+      <span>👾 友善小怪獸</span>
+      <span class="char-tag">怪獸低音</span>
+    </button>
+  </section>
+
+  <!-- Character Stage + Big Mic Button + 3 Replay Buttons -->
+  <main class="stage-card">
+    <div class="stage-hint" id="stageHint">先揀食物聽發音，再撳大掣講英文餵佢食！</div>
+
+    <div class="stage-visual">
+      <div class="character-wrap">
+        <img id="charImg" class="character-img" src="./img/cat-listen.png" alt="可愛小貓">
+      </div>
+
+      <img id="flyingFood" class="flying-food" src="./img/apple.png" alt="">
+
+      <button type="button" class="selected-food-pill" id="selectedFoodPill" onclick="playSelectedFoodDemo()" aria-label="播放已選食物發音">
+        <img id="selectedFoodImg" src="./img/apple.png" alt="apple">
+        <div class="selected-food-text">
+          <span class="selected-food-label">準備餵食 🔊</span>
+          <span class="selected-food-word" id="selectedFoodWord">apple</span>
+        </div>
+      </button>
+    </div>
+
+    <!-- Live Volume Meter -->
+    <div class="meter-wrap" id="meterWrap" aria-hidden="true">
+      <div class="meter-bar"></div>
+      <div class="meter-bar"></div>
+      <div class="meter-bar"></div>
+      <div class="meter-bar"></div>
+      <div class="meter-bar"></div>
+      <div class="meter-bar"></div>
+      <div class="meter-bar"></div>
+      <div class="meter-bar"></div>
+      <div class="meter-bar"></div>
+    </div>
+
+    <!-- Giant Tap-Once Mic / Manual Red Stop Button -->
+    <button type="button" class="mic-btn" id="micBtn" onclick="toggleRecording()">
+      <span id="micBtnIcon">🎤</span>
+      <span id="micBtnText">點一下對公仔講</span>
+    </button>
+
+    <!-- 3 Big Round Replay Buttons -->
+    <div class="replay-row" id="replayRow" aria-label="重聽錄音">
+      <button type="button" class="replay-btn replay-chipmunk" onclick="replayVoice(1.50, 'cat')">
+        <span class="r-icon">🐱</span>
+        <span class="r-label">花栗鼠高音</span>
+      </button>
+      <button type="button" class="replay-btn replay-monster" onclick="replayVoice(0.76, 'monster')">
+        <span class="r-icon">👾</span>
+        <span class="r-label">怪獸低音</span>
+      </button>
+      <button type="button" class="replay-btn replay-original" onclick="replayVoice(1.00, 'original')">
+        <span class="r-icon">🎧</span>
+        <span class="r-label">原聲重播</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Food Prompt Cards (Words / Sentences Mode) -->
+  <section class="food-section" aria-label="食物提示卡區">
+    <div class="mode-tabs">
+      <button type="button" class="mode-tab active" id="tabWords" onclick="setMode('words')">🍎 單字模式（12）</button>
+      <button type="button" class="mode-tab" id="tabSentences" onclick="setMode('sentences')">💬 短句模式（4）</button>
+    </div>
+    <div class="food-grid" id="foodGrid"></div>
+  </section>
+
+  <!-- Reserved Public Site Return Link (Hidden by Default) -->
+  <footer class="public-return" style="display:none;">
+    <a href="../" class="return-link">🏠 更多免費玩學遊戲｜童學小館</a>
+  </footer>
+</div>
+
+<!-- 5-Star Celebration Modal -->
+<div class="modal-backdrop" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="modal-card">
+    <img id="winCharImg" class="modal-img" src="./img/cat-happy.png" alt="食飽開心">
+    <h2 id="winTitle">🎉 食飽飽啦！好叻呀！</h2>
+    <p>你成功集滿 5 粒肚仔星星，公仔開心到跳舞呀！</p>
+    <button type="button" class="modal-btn" onclick="resetStars()">🔄 再餵過</button>
+  </div>
+</div>
+
+<!-- IG / Threads / Mic Guard Modal -->
+<div class="modal-backdrop" id="guardModal" role="dialog" aria-modal="true" aria-labelledby="guardTitle">
+  <div class="modal-card guard-card">
+    <div class="guard-icon">🎙️✨</div>
+    <h2 id="guardTitle">用 Safari 開啟先玩到變聲呀！</h2>
+    <p>請點右上角「⋯」揀「用 Safari 開啟」，就可以用把聲餵小怪獸啦！</p>
+    <div class="guard-steps">
+      1️⃣ 點擊畫面右上角「⋯」或分享圖示<br>
+      2️⃣ 選擇「在 Safari 開啟」／「用瀏覽器開啟」<br>
+      3️⃣ 撳「允許」咪高風權限，即刻開玩！
+    </div>
+    <button type="button" class="modal-btn" onclick="closeGuardModal()">知道啦，我先聽住食物卡發音</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ==============================
+  // 1. Static Data (Relative Paths Only)
+  // ==============================
+  const CHARACTERS = {
+    cat: {
+      name: '可愛小貓',
+      listenImg: './img/cat-listen.png',
+      happyImg: './img/cat-happy.png',
+      rate: 1.50
+    },
+    monster: {
+      name: '友善小怪獸',
+      listenImg: './img/monster-listen.png',
+      happyImg: './img/monster-happy.png',
+      rate: 0.76
+    }
+  };
+
+  const WORDS = [
+    { id: 'apple',     label: 'apple',     img: './img/apple.png',     audio: './audio/apple.mp3' },
+    { id: 'banana',    label: 'banana',    img: './img/banana.png',    audio: './audio/banana.mp3' },
+    { id: 'orange',    label: 'orange',    img: './img/orange.png',    audio: './audio/orange.mp3' },
+    { id: 'pear',      label: 'pear',      img: './img/pear.png',      audio: './audio/pear.mp3' },
+    { id: 'mango',     label: 'mango',     img: './img/mango.png',     audio: './audio/mango.mp3' },
+    { id: 'bread',     label: 'bread',     img: './img/bread.png',     audio: './audio/bread.mp3' },
+    { id: 'egg',       label: 'egg',       img: './img/egg.png',       audio: './audio/egg.mp3' },
+    { id: 'rice',      label: 'rice',      img: './img/rice.png',      audio: './audio/rice.mp3' },
+    { id: 'fish',      label: 'fish',      img: './img/fish.png',      audio: './audio/fish.mp3' },
+    { id: 'meat',      label: 'meat',      img: './img/meat.png',      audio: './audio/meat.mp3' },
+    { id: 'ice-cream', label: 'ice cream', img: './img/ice-cream.png', audio: './audio/ice-cream.mp3' },
+    { id: 'milk',      label: 'milk',      img: './img/milk.png',      audio: './audio/milk.mp3' }
+  ];
+
+  const SENTENCES = [
+    { id: 's-ice-cream', label: 'I like ice cream!', img: './img/ice-cream.png', audio: './audio/s-ice-cream.mp3' },
+    { id: 's-apple',     label: 'I have an apple!',  img: './img/apple.png',     audio: './audio/s-apple.mp3' },
+    { id: 's-rice',      label: 'I like rice!',      img: './img/rice.png',      audio: './audio/s-rice.mp3' },
+    { id: 's-yummy',     label: 'Yummy!',            img: './img/bread.png',     audio: './audio/s-yummy.mp3' }
+  ];
+
+  const PRAISE_AUDIOS = [
+    './audio/praise-1.mp3',
+    './audio/praise-2.mp3',
+    './audio/praise-3.mp3'
+  ];
+
+  const RETRY_AUDIOS = [
+    './audio/retry-1.mp3',
+    './audio/retry-2.mp3'
+  ];
+
+  // ==============================
+  // 2. App State
+  // ==============================
+  let currentChar = 'cat';
+  let currentMode = 'words';
+  let selectedFood = WORDS[0];
+  let stars = 0;
+
+  let isRecording = false;
+  let isBusy = false;
+  let mediaRecorder = null;
+  let activeStream = null;
+  let recordedChunks = [];
+  let lastAudioBuffer = null;
+
+  let audioCtx = null;
+  let activeSourceNode = null;
+  let vadRafId = null;
+  let vadAnalyser = null;
+  let vadSource = null;
+  let maxTimerId = null;
+  let noSpeechTimerId = null;
+  let hasSpoken = false;
+  let speechFrames = 0;
+  let lastVoiceTime = 0;
+  let recordingCancelled = false;
+
+  const demoPlayer = new Audio();
+  demoPlayer.playsInline = true;
+
+  // DOM References
+  const charImg = document.getElementById('charImg');
+  const stageHint = document.getElementById('stageHint');
+  const selectedFoodImg = document.getElementById('selectedFoodImg');
+  const selectedFoodWord = document.getElementById('selectedFoodWord');
+  const flyingFood = document.getElementById('flyingFood');
+  const meterWrap = document.getElementById('meterWrap');
+  const meterBars = Array.from(meterWrap.querySelectorAll('.meter-bar'));
+  const micBtn = document.getElementById('micBtn');
+  const micBtnIcon = document.getElementById('micBtnIcon');
+  const micBtnText = document.getElementById('micBtnText');
+  const replayRow = document.getElementById('replayRow');
+  const foodGrid = document.getElementById('foodGrid');
+  const btnCat = document.getElementById('btnCat');
+  const btnMonster = document.getElementById('btnMonster');
+  const tabWords = document.getElementById('tabWords');
+  const tabSentences = document.getElementById('tabSentences');
+  const winModal = document.getElementById('winModal');
+  const winCharImg = document.getElementById('winCharImg');
+  const guardModal = document.getElementById('guardModal');
+  const starSlots = Array.from(document.querySelectorAll('.star-slot'));
+
+  // ==============================
+  // 3. Web Audio Engine & Synthesized Cartoon SFX
+  // ==============================
+  function getAudioContext() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!audioCtx || audioCtx.state === 'closed') {
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function stopCurrentVoicePlayback() {
+    if (activeSourceNode) {
+      try { activeSourceNode.stop(); } catch (e) {}
+      try { activeSourceNode.disconnect(); } catch (e) {}
+      activeSourceNode = null;
+    }
+  }
+
+  function playMp3(url) {
+    return new Promise((resolve) => {
+      try {
+        demoPlayer.pause();
+        demoPlayer.currentTime = 0;
+        demoPlayer.src = url;
+        demoPlayer.onended = () => resolve();
+        demoPlayer.onerror = () => resolve();
+        const p = demoPlayer.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => resolve());
+        }
+      } catch (e) {
+        resolve();
+      }
+    });
+  }
+
+  // Synthesized SFX 1: Companion Transform Sparkle
+  function playTransformSfx(charKey) {
+    try {
+      const ctx = getAudioContext();
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      if (charKey === 'cat') {
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.16);
+      } else {
+        osc.frequency.setValueAtTime(480, now);
+        osc.frequency.exponentialRampToValueAtTime(210, now + 0.18);
+      }
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.18, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.20);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.22);
+    } catch (e) {}
+  }
+
+  // Synthesized SFX 2: Cartoon Chew / Crunch (3 cute bites)
+  function playChewSfx() {
+    try {
+      const ctx = getAudioContext();
+      const bites = [0, 0.17, 0.34];
+      bites.forEach((offset, idx) => {
+        const t = ctx.currentTime + offset;
+        // Short filtered noise burst for crunch
+        const bufferSize = Math.floor(ctx.sampleRate * 0.09);
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(900 + idx * 180, t);
+        filter.Q.setValueAtTime(2.2, t);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.28, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(t);
+
+        // Cute cartoon pop pitch underneath
+        const osc = ctx.createOscillator();
+        const oGain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(240 + idx * 45, t);
+        osc.frequency.exponentialRampToValueAtTime(140, t + 0.08);
+        oGain.gain.setValueAtTime(0.16, t);
+        oGain.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+        osc.connect(oGain);
+        oGain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.09);
+      });
+    } catch (e) {}
+  }
+
+  // Synthesized SFX 3: Firework Celebration Chime (叮叮聲)
+  function playFireworkChime() {
+    try {
+      const ctx = getAudioContext();
+      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+      notes.forEach((freq, i) => {
+        const t = ctx.currentTime + i * 0.095;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.2, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.45);
+      });
+    } catch (e) {}
+  }
+
+  // ==============================
+  // 4. Environment & IG / Threads Guard
+  // ==============================
+  function isInAppBrowser() {
+    const ua = navigator.userAgent || '';
+    return /Instagram|Barcelona|FBAN|FBAV|Line\/|MicroMessenger|WeChat/i.test(ua);
+  }
+
+  function hasMicSupport() {
+    return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof window.MediaRecorder !== 'undefined');
+  }
+
+  function showGuardModal() {
+    guardModal.classList.add('open');
+  }
+
+  window.closeGuardModal = function() {
+    guardModal.classList.remove('open');
+  };
+
+  // ==============================
+  // 5. UI Rendering & Controls
+  // ==============================
+  function setHint(text, stateClass) {
+    stageHint.textContent = text;
+    stageHint.className = 'stage-hint' + (stateClass ? ' ' + stateClass : '');
+  }
+
+  function setCharVisual(state) {
+    const cfg = CHARACTERS[currentChar];
+    charImg.src = state === 'happy' ? cfg.happyImg : cfg.listenImg;
+    charImg.alt = cfg.name;
+    charImg.classList.remove('is-listening', 'is-talking', 'is-happy');
+    if (state === 'listening') charImg.classList.add('is-listening');
+    if (state === 'talking') charImg.classList.add('is-talking');
+    if (state === 'happy') charImg.classList.add('is-happy');
+  }
+
+  function updateStarsUI() {
+    starSlots.forEach((slot, idx) => {
+      if (idx < stars) {
+        slot.classList.add('lit');
+      } else {
+        slot.classList.remove('lit');
+      }
+    });
+  }
+
+  function renderFoodGrid() {
+    const list = currentMode === 'words' ? WORDS : SENTENCES;
+    foodGrid.className = 'food-grid' + (currentMode === 'sentences' ? ' sentence-mode' : '');
+    foodGrid.innerHTML = '';
+    list.forEach((item) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'food-card' + (selectedFood && selectedFood.id === item.id ? ' selected' : '');
+      btn.innerHTML = `<img src="${item.img}" alt="${item.label}"><span class="food-name">${item.label}</span>`;
+      btn.addEventListener('click', () => selectFood(item));
+      foodGrid.appendChild(btn);
+    });
+  }
+
+  function selectFood(item) {
+    getAudioContext();
+    selectedFood = item;
+    selectedFoodImg.src = item.img;
+    selectedFoodImg.alt = item.label;
+    selectedFoodWord.textContent = item.label;
+    flyingFood.src = item.img;
+    renderFoodGrid();
+    playMp3(item.audio);
+    if (!isRecording && !isBusy) {
+      setHint(`準備餵「${item.label}」！撳大掣講英文啦 🎤`, '');
+    }
+  }
+
+  window.playSelectedFoodDemo = function() {
+    getAudioContext();
+    if (selectedFood) playMp3(selectedFood.audio);
+  };
+
+  window.selectCharacter = function(charKey) {
+    if (isRecording || isBusy) return;
+    getAudioContext();
+    currentChar = charKey;
+    btnCat.className = 'char-btn' + (charKey === 'cat' ? ' active-cat' : '');
+    btnMonster.className = 'char-btn' + (charKey === 'monster' ? ' active-monster' : '');
+    setCharVisual('listen');
+    playTransformSfx(charKey);
+    const label = charKey === 'cat' ? '可愛小貓（花栗鼠高音）' : '友善小怪獸（怪獸低音）';
+    setHint(`換咗 ${label} 等你餵食！`, '');
+  };
+
+  window.setMode = function(mode) {
+    currentMode = mode;
+    tabWords.classList.toggle('active', mode === 'words');
+    tabSentences.classList.toggle('active', mode === 'sentences');
+    const list = mode === 'words' ? WORDS : SENTENCES;
+    if (!list.some(i => i.id === selectedFood.id)) {
+      selectedFood = list[0];
+      selectedFoodImg.src = selectedFood.img;
+      selectedFoodImg.alt = selectedFood.label;
+      selectedFoodWord.textContent = selectedFood.label;
+      flyingFood.src = selectedFood.img;
+      if (!isRecording && !isBusy) {
+        setHint(`準備餵「${selectedFood.label}」！撳大掣講英文啦 🎤`, '');
+      }
+    }
+    renderFoodGrid();
+  };
+
+  window.resetStars = function() {
+    stars = 0;
+    updateStarsUI();
+    winModal.classList.remove('open');
+    setCharVisual('listen');
+    setHint('肚仔星星重置好啦！再餵公仔食嘢啦 🍽️', '');
+  };
+
+  // ==============================
+  // 6. Recording + VAD Auto-Stop + Strict Mic Release
+  // ==============================
+  function clearRecordingTimers() {
+    if (vadRafId) {
+      cancelAnimationFrame(vadRafId);
+      vadRafId = null;
+    }
+    if (maxTimerId) {
+      clearTimeout(maxTimerId);
+      maxTimerId = null;
+    }
+    if (noSpeechTimerId) {
+      clearTimeout(noSpeechTimerId);
+      noSpeechTimerId = null;
+    }
+    if (vadSource) {
+      try { vadSource.disconnect(); } catch (e) {}
+      vadSource = null;
+    }
+    if (vadAnalyser) {
+      try { vadAnalyser.disconnect(); } catch (e) {}
+      vadAnalyser = null;
+    }
+    meterWrap.classList.remove('active');
+    meterBars.forEach(b => { b.style.height = '8px'; });
+  }
+
+  // HARD REQUIREMENT #1: Always stop and release every microphone track immediately!
+  function releaseMicrophoneTracks() {
+    if (activeStream) {
+      activeStream.getTracks().forEach(t => t.stop());
+      activeStream = null;
+    }
+  }
+
+  function setMicButtonState(recording) {
+    if (recording) {
+      micBtn.classList.add('recording');
+      micBtnIcon.textContent = '⏹️';
+      micBtnText.textContent = '講完可撳停';
+    } else {
+      micBtn.classList.remove('recording');
+      micBtnIcon.textContent = '🎤';
+      micBtnText.textContent = '點一下對公仔講';
+    }
+  }
+
+  function pickRecorderMimeType() {
+    if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
+    const candidates = [
+      'audio/mp4',
+      'audio/webm;codecs=opus',
+      'audio/webm',
+      'audio/ogg;codecs=opus'
+    ];
+    for (const mime of candidates) {
+      if (MediaRecorder.isTypeSupported(mime)) return mime;
+    }
+    return '';
+  }
+
+  window.toggleRecording = function() {
+    if (isBusy) return;
+    if (isRecording) {
+      stopRecording(false);
+    } else {
+      startRecording();
+    }
+  };
+
+  async function startRecording() {
+    // Guard for IG / Threads or unsupported browsers
+    if (isInAppBrowser() || !hasMicSupport()) {
+      showGuardModal();
+      return;
+    }
+
+    stopCurrentVoicePlayback();
+    try { demoPlayer.pause(); } catch (e) {}
+    const ctx = getAudioContext();
+    await ctx.resume().catch(() => {});
+
+    try {
+      activeStream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true
+        }
+      });
+    } catch (err) {
+      releaseMicrophoneTracks();
+      showGuardModal();
+      return;
+    }
+
+    recordedChunks = [];
+    hasSpoken = false;
+    speechFrames = 0;
+    lastVoiceTime = performance.now();
+    recordingCancelled = false;
+
+    const mimeType = pickRecorderMimeType();
+    try {
+      mediaRecorder = mimeType ? new MediaRecorder(activeStream, { mimeType }) : new MediaRecorder(activeStream);
+    } catch (e) {
+      mediaRecorder = new MediaRecorder(activeStream);
+    }
+
+    mediaRecorder.ondataavailable = (ev) => {
+      if (ev.data && ev.data.size > 0) {
+        recordedChunks.push(ev.data);
+      }
+    };
+
+    mediaRecorder.onstop = () => {
+      // Immediately release mic tracks BEFORE decoding & playback (iPad Safari volume fix)
+      clearRecordingTimers();
+      releaseMicrophoneTracks();
+      isRecording = false;
+      setMicButtonState(false);
+
+      if (recordingCancelled || recordedChunks.length === 0) {
+        handleNoSpeechFeedback();
+        return;
+      }
+
+      const blobType = (mediaRecorder && mediaRecorder.mimeType) || mimeType || 'audio/mp4';
+      const blob = new Blob(recordedChunks, { type: blobType });
+      processRecordedBlob(blob);
+    };
+
+    // Start recording & VAD monitor
+    isRecording = true;
+    setMicButtonState(true);
+    setCharVisual('listening');
+    setHint(`大聲講「${selectedFood.label}」啦！公仔豎起耳仔聽緊 👂`, 'listening');
+
+    mediaRecorder.start();
+    startVolumeAndVad(ctx, activeStream);
+
+    // 4.0s no-speech auto-cancel timer
+    noSpeechTimerId = setTimeout(() => {
+      if (isRecording && !hasSpoken) {
+        stopRecording(true);
+      }
+    }, 4000);
+
+    // 5.0s hard max recording cap
+    maxTimerId = setTimeout(() => {
+      if (isRecording) {
+        stopRecording(!hasSpoken);
+      }
+    }, 5000);
+  }
+
+  function startVolumeAndVad(ctx, stream) {
+    try {
+      vadSource = ctx.createMediaStreamSource(stream);
+      vadAnalyser = ctx.createAnalyser();
+      vadAnalyser.fftSize = 1024;
+      vadSource.connect(vadAnalyser);
+
+      const data = new Float32Array(vadAnalyser.fftSize);
+      meterWrap.classList.add('active');
+
+      const VOICE_THRESHOLD = 0.025;
+      const SILENCE_AUTO_STOP_MS = 1200;
+
+      function tick() {
+        if (!isRecording || !vadAnalyser) return;
+        vadAnalyser.getFloatTimeDomainData(data);
+        let sum = 0;
+        for (let i = 0; i < data.length; i++) {
+          sum += data[i] * data[i];
+        }
+        const rms = Math.sqrt(sum / data.length);
+        const now = performance.now();
+
+        // Animate 9 volume bars
+        const level = Math.min(1, rms * 10);
+        meterBars.forEach((bar, idx) => {
+          const wave = Math.sin((now / 90) + idx * 0.85) * 0.25 + 0.75;
+          const h = Math.max(8, Math.round(8 + level * 24 * wave));
+          bar.style.height = h + 'px';
+        });
+
+        if (rms > VOICE_THRESHOLD) {
+          speechFrames++;
+          lastVoiceTime = now;
+          if (!hasSpoken && speechFrames >= 3) {
+            hasSpoken = true;
+            if (noSpeechTimerId) {
+              clearTimeout(noSpeechTimerId);
+              noSpeechTimerId = null;
+            }
+          }
+        } else if (hasSpoken && (now - lastVoiceTime) >= SILENCE_AUTO_STOP_MS) {
+          stopRecording(false);
+          return;
+        }
+
+        vadRafId = requestAnimationFrame(tick);
+      }
+
+      vadRafId = requestAnimationFrame(tick);
+    } catch (e) {
+      // If analyser fails, manual red stop & 5s cap still work safely
+    }
+  }
+
+  function stopRecording(cancelled) {
+    if (!isRecording) return;
+    recordingCancelled = !!cancelled;
+    clearRecordingTimers();
+    // Release mic tracks immediately even while recorder finalizes
+    try {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      } else {
+        releaseMicrophoneTracks();
+        isRecording = false;
+        setMicButtonState(false);
+      }
+    } catch (e) {
+      releaseMicrophoneTracks();
+      isRecording = false;
+      setMicButtonState(false);
+    }
+  }
+
+  async function handleNoSpeechFeedback() {
+    isBusy = true;
+    micBtn.disabled = true;
+    setCharVisual('listen');
+    setHint('哎呀聽唔到聲呀～大聲少少再講一次啦！🎤', '');
+    const retryUrl = RETRY_AUDIOS[Math.floor(Math.random() * RETRY_AUDIOS.length)];
+    await new Promise(r => setTimeout(r, 140));
+    await playMp3(retryUrl);
+    isBusy = false;
+    micBtn.disabled = false;
+  }
+
+  // ==============================
+  // 7. Decode + Voice-Changed Playback + Feed Animation + Stars
+  // ==============================
+  async function processRecordedBlob(blob) {
+    isBusy = true;
+    micBtn.disabled = true;
+    setHint('變聲魔法施展緊… ✨', '');
+
+    try {
+      // Short pause after track.stop() so iPad Safari cleanly exits PlayAndRecord low-volume mode
+      await new Promise(r => setTimeout(r, 140));
+
+      const ctx = getAudioContext();
+      await ctx.resume().catch(() => {});
+
+      const arrayBuffer = await blob.arrayBuffer();
+      const decoded = await ctx.decodeAudioData(arrayBuffer.slice(0));
+      lastAudioBuffer = decoded;
+      replayRow.classList.add('visible');
+
+      // Auto-play with active companion's voice pitch/speed
+      const rate = CHARACTERS[currentChar].rate;
+      await playBufferWithRate(decoded, rate);
+
+      // Feeding animation + chew SFX + happy character + praise MP3 + light 1 star
+      await runFeedCelebration();
+    } catch (err) {
+      setCharVisual('listen');
+      setHint('咦，剛才錄唔清，再點一下大掣試多次啦！', '');
+    } finally {
+      isBusy = false;
+      micBtn.disabled = false;
+    }
+  }
+
+  function playBufferWithRate(buffer, rate) {
+    return new Promise((resolve) => {
+      try {
+        stopCurrentVoicePlayback();
+        const ctx = getAudioContext();
+        ctx.resume().catch(() => {});
+
+        const source = ctx.createBufferSource();
+        source.buffer = buffer;
+        source.playbackRate.value = rate;
+
+        // Gentle boost + soft compressor so children's voices are loud & crisp on iPad
+        const gain = ctx.createGain();
+        gain.gain.value = 1.45;
+        const compressor = ctx.createDynamicsCompressor();
+        compressor.threshold.value = -16;
+        compressor.ratio.value = 4;
+
+        source.connect(gain);
+        gain.connect(compressor);
+        compressor.connect(ctx.destination);
+
+        activeSourceNode = source;
+        setCharVisual('talking');
+
+        source.onended = () => {
+          if (activeSourceNode === source) activeSourceNode = null;
+          setCharVisual('listen');
+          resolve();
+        };
+        source.start(0);
+      } catch (e) {
+        setCharVisual('listen');
+        resolve();
+      }
+    });
+  }
+
+  window.replayVoice = async function(rate, kind) {
+    if (!lastAudioBuffer || isRecording || isBusy) return;
+    isBusy = true;
+    micBtn.disabled = true;
+    const labelMap = {
+      cat: '🐱 花栗鼠高音重播中…',
+      monster: '👾 怪獸低音重播中…',
+      original: '🎧 原聲重播中…'
+    };
+    setHint(labelMap[kind] || '重播中…', '');
+    await playBufferWithRate(lastAudioBuffer, rate);
+    setHint('好好聽呀！揀下一樣食物繼續餵佢啦 🍽️', '');
+    isBusy = false;
+    micBtn.disabled = false;
+  };
+
+  async function runFeedCelebration() {
+    setHint(`好味呀！餵「${selectedFood.label}」比${CHARACTERS[currentChar].name}食！`, 'happy');
+
+    // Trigger flying food animation
+    flyingFood.src = selectedFood.img;
+    flyingFood.classList.remove('fly');
+    void flyingFood.offsetWidth;
+    flyingFood.classList.add('fly');
+
+    await new Promise(r => setTimeout(r, 420));
+    playChewSfx();
+    await new Promise(r => setTimeout(r, 340));
+
+    // Switch to happy full state
+    setCharVisual('happy');
+
+    // Light up 1 tummy star
+    if (stars < 5) {
+      stars++;
+      updateStarsUI();
+    }
+
+    // Play random English praise MP3
+    const praiseUrl = PRAISE_AUDIOS[Math.floor(Math.random() * PRAISE_AUDIOS.length)];
+    await playMp3(praiseUrl);
+
+    if (stars >= 5) {
+      winCharImg.src = CHARACTERS[currentChar].happyImg;
+      launchFireworks();
+      playFireworkChime();
+      await new Promise(r => setTimeout(r, 550));
+      winModal.classList.add('open');
+    } else {
+      await new Promise(r => setTimeout(r, 500));
+      setCharVisual('listen');
+      setHint('食得咁開心！可以重聽變聲，或者揀下一樣食物！', '');
+    }
+  }
+
+  // ==============================
+  // 8. Canvas Fireworks Celebration
+  // ==============================
+  const fxCanvas = document.getElementById('fxCanvas');
+  const fxCtx = fxCanvas.getContext('2d');
+  let particles = [];
+  let fxRunning = false;
+
+  function resizeFx() {
+    fxCanvas.width = window.innerWidth;
+    fxCanvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeFx);
+  resizeFx();
+
+  function launchFireworks() {
+    const colors = ['#FF8552', '#FFC83D', '#59B983', '#9B7EDE', '#5AA9E6', '#FF6B9D'];
+    const bursts = 4;
+    for (let b = 0; b < bursts; b++) {
+      const cx = fxCanvas.width * (0.2 + Math.random() * 0.6);
+      const cy = fxCanvas.height * (0.18 + Math.random() * 0.35);
+      for (let i = 0; i < 32; i++) {
+        const angle = (Math.PI * 2 * i) / 32 + (Math.random() - 0.5) * 0.2;
+        const speed = 2.5 + Math.random() * 5.2;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 4 + Math.random() * 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1
+        });
+      }
+    }
+    if (!fxRunning) {
+      fxRunning = true;
+      requestAnimationFrame(stepFireworks);
+    }
+  }
+
+  function stepFireworks() {
+    fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+    particles = particles.filter(p => p.life > 0.02);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.08;
+      p.life *= 0.965;
+      fxCtx.globalAlpha = p.life;
+      fxCtx.fillStyle = p.color;
+      fxCtx.beginPath();
+      fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      fxCtx.fill();
+    });
+    fxCtx.globalAlpha = 1;
+    if (particles.length > 0) {
+      requestAnimationFrame(stepFireworks);
+    } else {
+      fxRunning = false;
+    }
+  }
+
+  // ==============================
+  // 9. Init
+  // ==============================
+  renderFoodGrid();
+  updateStarsUI();
+  setCharVisual('listen');
+
+  // Show gentle guard immediately if opened inside IG / Threads in-app browser
+  if (isInAppBrowser()) {
+    setTimeout(showGuardModal, 450);
+  }
+})();
+</script>
+</body>
+</html>
