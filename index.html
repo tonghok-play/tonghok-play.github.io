@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="zh-Hant-HK">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>童學小館 Play & Learn｜香港幼兒玩學互動網頁</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>童學小館 Play &amp; Learn｜香港幼兒玩學互動網頁</title>
   <style>
+    /* =========================================================
+       1. Brand Design Tokens & Global Reset
+       ========================================================= */
     :root {
       --bg-cream: #F9EEDB;
       --card-bg: #FFFDF9;
@@ -22,97 +25,103 @@
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      margin: 0;
-      padding: 20px 16px 40px;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    html, body {
+      width: 100%;
+      min-height: 100%;
       background-color: var(--bg-cream);
       color: var(--text-brown);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
     .container {
+      width: 100%;
       max-width: 680px;
       margin: 0 auto;
+      padding: 36px 20px 44px;
     }
 
-    /* 頂部品牌區 */
+    /* =========================================================
+       2. Hero Header
+       ========================================================= */
     .hero {
       text-align: center;
-      padding: 12px 12px 24px;
+      margin-bottom: 32px;
     }
 
     .avatar-wrap {
       width: 148px;
       height: 148px;
-      margin: 0 auto 14px;
+      margin: 0 auto 16px;
       border-radius: 50%;
-      background: #FFFDF9;
-      padding: 5px;
-      box-shadow: 0 8px 20px rgba(90, 57, 33, 0.12);
+      background-color: var(--card-bg);
+      border: 5px solid #FFFFFF;
+      box-shadow: 0 10px 24px rgba(90, 57, 33, 0.12);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 64px;
     }
 
     .avatar-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 50%;
       display: block;
-    }
-
-    .avatar-fallback {
-      font-size: 64px;
-      display: none;
     }
 
     .brand-badge {
       display: inline-block;
-      background-color: var(--accent-yellow);
+      background-color: #FFF3D1;
       color: var(--text-brown);
       font-size: 13px;
       font-weight: 700;
-      padding: 4px 14px;
+      padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 8px;
-      letter-spacing: 0.5px;
+      border: 1.5px solid #F1DFB5;
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
     }
 
     .hero h1 {
-      margin: 0 0 8px;
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: 1px;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--text-brown);
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
     }
 
     .hero p {
-      margin: 0 auto;
-      max-width: 520px;
-      font-size: 15.5px;
+      font-size: 15px;
       color: var(--text-soft);
+      max-width: 520px;
+      margin: 0 auto;
     }
 
-    /* 分區標題 */
+    /* =========================================================
+       3. Games Section & Grid
+       ========================================================= */
     .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-brown);
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 19px;
-      font-weight: 800;
-      margin: 8px 4px 14px;
+      gap: 6px;
     }
 
-    /* 遊戲卡片區 */
     .games-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 18px;
       margin-bottom: 24px;
     }
 
@@ -123,138 +132,188 @@
     }
 
     .game-card {
-      background: var(--card-bg);
+      background-color: var(--card-bg);
       border-radius: 24px;
-      padding: 20px;
-      box-shadow: 0 6px 16px rgba(90, 57, 33, 0.08);
-      border: 3px solid #FFF;
+      padding: 22px 20px 20px;
+      box-shadow: 0 8px 22px rgba(90, 57, 33, 0.08);
+      border: 2px solid #F2E4CE;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .game-card:not(.coming-soon):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(90, 57, 33, 0.12);
+    }
+
+    /* Coming Soon Placeholder Card */
+    .game-card.coming-soon {
+      background-color: rgba(255, 253, 249, 0.72);
+      border: 2.5px dashed #DFCBB0;
+      box-shadow: 0 4px 12px rgba(90, 57, 33, 0.04);
     }
 
     .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .game-icon {
-      width: 52px;
-      height: 52px;
+    /* Duo Character Icon Badge for Featured Game */
+    .game-icon-duo {
+      height: 58px;
+      padding: 4px 10px;
       border-radius: 16px;
+      background-color: #FFF3D1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .game-icon-duo img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Single Emoji Icon Badge for Coming Soon Card */
+    .game-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background-color: #F4ECE0;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 28px;
-    }
-
-    .icon-seasons {
-      background-color: #FFF3D1;
-    }
-
-    .icon-doll {
-      background-color: #E3F4FD;
+      flex-shrink: 0;
     }
 
     .age-tag {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background-color: #F4ECE0;
       color: var(--text-soft);
+      background-color: #F4EAD9;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .game-card h2 {
-      margin: 0 0 8px;
       font-size: 19px;
       font-weight: 800;
+      color: var(--text-brown);
+      margin-bottom: 8px;
       line-height: 1.35;
     }
 
     .game-card p {
-      margin: 0 0 18px;
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--text-soft);
+      margin-bottom: 18px;
       flex-grow: 1;
     }
 
-    /* 立體玩具積木大掣 */
+    /* Toy-Block 3D CTA Buttons */
     .play-btn {
       display: block;
       width: 100%;
       text-align: center;
       text-decoration: none;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
-      padding: 13px 16px;
+      padding: 12px 16px;
       border-radius: 16px;
-      color: #FFF;
-      transition: transform 0.1s ease;
+      color: #FFFFFF;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      cursor: pointer;
     }
 
     .btn-coral {
       background-color: var(--accent-coral);
-      border-bottom: 5px solid var(--accent-coral-dark);
+      box-shadow: 0 5px 0 var(--accent-coral-dark);
+    }
+
+    .btn-coral:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--accent-coral-dark);
     }
 
     .btn-blue {
       background-color: var(--accent-blue);
-      border-bottom: 5px solid var(--accent-blue-dark);
+      box-shadow: 0 5px 0 var(--accent-blue-dark);
     }
 
-    .play-btn:active {
-      transform: translateY(3px);
-      border-bottom-width: 2px;
+    .btn-blue:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--accent-blue-dark);
     }
 
-    /* 家長小貼士 */
+    .btn-disabled {
+      background-color: #E5D8C5;
+      box-shadow: 0 4px 0 #CFC0AA;
+      color: var(--text-soft);
+      cursor: default;
+      user-select: none;
+    }
+
+    /* =========================================================
+       4. Tips Box
+       ========================================================= */
     .tips-box {
-      background: rgba(255, 253, 249, 0.85);
+      background-color: rgba(255, 253, 249, 0.85);
       border: 2px dashed #DFCBB0;
       border-radius: 20px;
-      padding: 16px 18px;
+      padding: 16px 20px;
       margin-bottom: 24px;
       font-size: 14px;
       color: var(--text-soft);
     }
 
-    .tips-box p {
-      margin: 0 0 6px;
+    .tips-box p + p {
+      margin-top: 8px;
     }
 
-    .tips-box p:last-child {
-      margin-bottom: 0;
+    .tips-box strong {
+      color: var(--text-brown);
     }
 
-    /* 社交追蹤區 */
+    /* =========================================================
+       5. Social Follow Box
+       ========================================================= */
     .social-box {
-      background: var(--card-bg);
+      background-color: var(--card-bg);
       border-radius: 24px;
-      padding: 20px;
+      padding: 24px 20px;
       text-align: center;
-      box-shadow: 0 6px 16px rgba(90, 57, 33, 0.06);
+      box-shadow: 0 8px 22px rgba(90, 57, 33, 0.08);
+      border: 2px solid #F2E4CE;
+      margin-bottom: 28px;
     }
 
     .social-box h3 {
-      margin: 0 0 6px;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
+      color: var(--text-brown);
+      margin-bottom: 6px;
     }
 
-    .social-box > p {
-      margin: 0 0 16px;
+    .social-box p {
       font-size: 14px;
       color: var(--text-soft);
+      margin-bottom: 16px;
     }
 
     .social-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
       justify-content: center;
+      gap: 10px;
     }
 
     .social-btn {
@@ -262,133 +321,188 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 18px;
-      border-radius: 14px;
-      font-size: 14.5px;
-      font-weight: 700;
       text-decoration: none;
       border: none;
-      cursor: pointer;
       font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .social-btn:active {
+      transform: scale(0.97);
     }
 
     .btn-ig {
-      background-color: #FCE8EE;
-      color: #B83B64;
+      background-color: #FCE4EC;
+      color: #A63A5B;
     }
 
     .btn-threads {
-      background-color: #EFECE8;
+      background-color: #EFEAE4;
       color: var(--text-brown);
     }
 
     .btn-xhs {
-      background-color: #FFE8E8;
-      color: #C93636;
+      background-color: #FDE7E7;
+      color: #B83A3A;
+    }
+
+    /* =========================================================
+       6. Footer & Copy Toast
+       ========================================================= */
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-soft);
+      padding-bottom: 8px;
     }
 
     .copy-toast {
-      margin-top: 10px;
-      font-size: 13.5px;
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background-color: var(--text-brown);
+      color: #FFFFFF;
+      font-size: 14px;
       font-weight: 700;
-      color: #4D8B50;
-      min-height: 20px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(90, 57, 33, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 999;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    footer {
-      text-align: center;
-      margin-top: 24px;
-      font-size: 12.5px;
-      color: #9C7E65;
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- 品牌主視覺 -->
+    <!-- Hero Header -->
     <header class="hero">
       <div class="avatar-wrap">
-        <img src="avatar.jpg" alt="童學小館頭像" onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='block';" />
-        <span id="avatarFallback" class="avatar-fallback">🧸</span>
+        <img src="avatar.jpg" alt="童學小館頭像" onerror="this.style.display='none'; this.parentElement.textContent='🧸';" />
       </div>
       <div class="brand-badge">香港幼兒玩學・自製互動網頁</div>
       <h1>童學小館</h1>
       <p>香港媽媽為 K2 女兒原創製作嘅 iPad 彩色互動工作紙同小遊戲，免費開放俾香港家長同小朋友一齊邊玩邊學！</p>
     </header>
 
-    <!-- 免費試玩遊戲區 -->
-    <div class="section-title">🎮 精選免費互動試玩</div>
-    <section class="games-grid">
-      <!-- 遊戲一：四季工作紙 -->
-      <article class="game-card">
-        <div>
-          <div class="card-top">
-            <div class="game-icon icon-seasons">🌸</div>
-            <span class="age-tag">3–6 歲適用</span>
+    <!-- Games Grid -->
+    <main>
+      <div class="section-title">🎮 精選免費互動試玩</div>
+
+      <section class="games-grid">
+        <!-- Card 1: Featured Game -->
+        <article class="game-card">
+          <div>
+            <div class="card-top">
+              <div class="game-icon-duo">
+                <img src="talking-food/img/cat-happy.png" alt="可愛小貓" />
+                <img src="talking-food/img/monster-happy.png" alt="友善小怪獸" />
+              </div>
+              <span class="age-tag">3–6 歲適用</span>
+            </div>
+            <h2>魔法變聲學舌公仔</h2>
+            <p>專為怕醜小朋友設計嘅趣味變聲學舌互動，鼓勵寶貝輕鬆開口跟讀、建立自信！</p>
           </div>
-          <h2>四季大搜查：春夏秋冬互動工作紙</h2>
-          <p>告別黑白紙本！透過彩色畫面同趣味互動，帶小朋友輕鬆認識春夏秋冬四季特色。</p>
-        </div>
-        <a href="seasons.html" class="play-btn btn-coral">即刻試玩 ➔</a>
-      </article>
+          <a href="talking-food/" class="play-btn btn-coral">即刻試玩 ➔</a>
+        </article>
 
-      <!-- 遊戲二：魔法變聲學舌公仔 -->
-      <article class="game-card">
-        <div>
-          <div class="card-top">
-            <div class="game-icon icon-doll">🪄</div>
-            <span class="age-tag">3–6 歲適用</span>
+        <!-- Card 2: Coming Soon Placeholder -->
+        <article class="game-card coming-soon">
+          <div>
+            <div class="card-top">
+              <div class="game-icon" aria-hidden="true">✨</div>
+              <span class="age-tag">製作中</span>
+            </div>
+            <h2>下一個小遊戲即將推出</h2>
+            <p>媽媽正努力製作更多好玩又免費嘅互動小遊戲，歡迎追蹤我哋留意最新上架消息！</p>
           </div>
-          <h2>魔法變聲學舌公仔</h2>
-          <p>專為怕醜小朋友設計嘅趣味變聲學舌互動，鼓勵寶貝輕鬆開口跟讀、建立自信！</p>
+          <span class="play-btn btn-disabled" aria-disabled="true">敬請期待</span>
+        </article>
+      </section>
+
+      <!-- Middle Tips Box -->
+      <section class="tips-box" aria-label="使用提示與版權聲明">
+        <p>📱 <strong>最佳體驗：</strong>建議用 iPad／手機直接打開，並開啟聲音同咪高風一齊玩。</p>
+        <p>💛 <strong>版權聲明：</strong>所有互動工作紙僅供香港家庭免費親子試玩，切勿作商業用途或轉載。</p>
+      </section>
+
+      <!-- Social Follow Box -->
+      <section class="social-box">
+        <h3>喜歡我哋嘅自製小遊戲？</h3>
+        <p>歡迎追蹤「童學小館」，第一時間睇最新幼兒玩學靈感同免費更新！</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/tonghok.play/" target="_blank" rel="noopener noreferrer" class="social-btn btn-ig">
+            Instagram @tonghok.play
+          </a>
+          <a href="https://www.threads.net/@tonghok.play" target="_blank" rel="noopener noreferrer" class="social-btn btn-threads">
+            Threads @tonghok.play
+          </a>
+          <button type="button" class="social-btn btn-xhs" onclick="copyXHS()">
+            小紅書：童學小館（點擊複製）
+          </button>
         </div>
-        <a href="talking-food/" class="play-btn btn-blue">即刻試玩 ➔</a>
-      </article>
-    </section>
+      </section>
+    </main>
 
-    <!-- 家長使用貼士 -->
-    <section class="tips-box">
-      <p>📱 <strong>最佳體驗：</strong>建議用 iPad／平板或手機橫屏打開，並開啟裝置聲音一齊玩。</p>
-      <p>💛 <strong>版權聲明：</strong>所有互動工作紙僅供香港家庭免費親子試玩，切勿作商業用途或轉載。</p>
-    </section>
-
-    <!-- 追蹤平台回流區 -->
-    <section class="social-box">
-      <h3>喜歡我哋嘅自製小遊戲？</h3>
-      <p>歡迎追蹤「童學小館」，第一時間睇最新幼兒玩學靈感同免費更新！</p>
-      <div class="social-links">
-        <a href="https://www.instagram.com/tonghok.play/" target="_blank" rel="noopener" class="social-btn btn-ig">Instagram @tonghok.play</a>
-        <a href="https://www.threads.net/@tonghok.play" target="_blank" rel="noopener" class="social-btn btn-threads">Threads @tonghok.play</a>
-        <button type="button" class="social-btn btn-xhs" onclick="copyXHS()">小紅書：童學小館（點擊複製）</button>
-      </div>
-      <div id="copyToast" class="copy-toast"></div>
-    </section>
-
+    <!-- Footer -->
     <footer>
       © 2026 童學小館 Play &amp; Learn · Made with ❤️ in Hong Kong
     </footer>
   </div>
 
+  <!-- Copy Confirmation Toast -->
+  <div id="copyToast" class="copy-toast" role="status" aria-live="polite">
+    ✅ 已複製「童學小館」，快去小紅書搜尋吧！
+  </div>
+
   <script>
+    /**
+     * Copy Xiaohongshu account name to clipboard with fallback for iOS/iframe
+     */
+    let toastTimer = null;
+
+    function showCopyToast() {
+      const toast = document.getElementById("copyToast");
+      if (!toast) return;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
     function copyXHS() {
       const text = "童學小館";
-      const toast = document.getElementById("copyToast");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function() {
-          toast.textContent = "✅ 已複製「童學小館」，快去小紅書搜尋吧！";
-        }).catch(fallbackCopy);
-      } else {
-        fallbackCopy();
-      }
-
-      function fallbackCopy() {
-        const temp = document.createElement("textarea");
-        temp.value = text;
-        document.body.appendChild(temp);
-        temp.select();
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = text;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999);
         document.execCommand("copy");
-        document.body.removeChild(temp);
-        toast.textContent = "✅ 已複製「童學小館」，快去小紅書搜尋吧！";
+        document.body.removeChild(tempInput);
+        showCopyToast();
+      } catch (err) {
+        showCopyToast();
       }
     }
   </script>
